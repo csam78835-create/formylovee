@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Valentine 💖</title>
+
+<style>
+* { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #ffe6f0, #fff);
+  overflow-x: hidden;
+}
+
+/* Sections */
+section {
+  min-height: 100vh;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  position: relative;
+  z-index: 1;
+}
+section.active { display: flex; }
+
+/* Card (used only for non-envelope pages) */
+.card {
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(12px);
+  padding: 30px;
+  border-radius: 30px;
+  box-shadow: 0 20px 40px rgba(255,0,120,0.25);
+  max-width: 420px;
+  width: 100%;
+  animation: pop 0.6s ease;
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Buttons */
+button {
+  margin-top: 22px;
+  padding: 14px 30px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(90deg,#ff5f9e,#ff86b3);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Falling Hearts */
+.heart {
+  position: fixed;
+  top: -10px;
+  font-size: 18px;
+  animation: fall linear forwards;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* ========================= */
+/* FULL SCREEN ENVELOPES */
+/* ========================= */
+.envelope-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.big-envelope {
+  width: 95vw;
+  max-width: 520px;
+  height: 72vh;
+  background: #ffc1d9;
+  border-radius: 28px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  margin: 10px auto;
+}
+
+.big-envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 50%, #ff9fc4 50%);
+  transform: rotate(45deg) scale(1.6);
+}
+
+.big-letter {
+  position: absolute;
+  bottom: -100%;
+  left: 18px;
+  right: 18px;
+  height: calc(100% - 36px);
+  background: white;
+  border-radius: 20px;
+  padding: 26px;
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: left;
+  transition: bottom 0.8s ease;
+}
+
+.big-envelope.open .big-letter {
+  bottom: 18px;
+}
+
+/* ========================= */
+/* PHOTOS */
+/* ========================= */
+.photos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.polaroid {
+  background: white;
+  padding: 10px 10px 22px;
+  border-radius: 14px;
+  box-shadow: 0 12px 24px rgba(0,0,0,0.18);
+  transform: rotate(var(--r));
+}
+
+.polaroid img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.caption {
+  font-size: 13px;
+  margin-top: 8px;
+  color: #555;
+}
+
+/* ========================= */
+/* MEMORY GAME */
+/* ========================= */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 24px;
+}
+.card-game {
+  background: #ffb6cf;
+  height: 90px;
+  border-radius: 18px;
+  font-size: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<section class="active">
+  <div class="card">
+    <h1>Will You Be My Valentine? 💖</h1>
+    <p>I made something special for you</p>
+    <button onclick="next()">Open ✨</button>
+  </div>
+</section>
+
+<!-- ENVELOPE 1 -->
+<section>
+  <div class="envelope-wrapper">
+    <h2>For You 💌</h2>
+
+    <div class="big-envelope" onclick="openEnvelope(this)">
+      <div class="big-letter">
+        Hey ❤️<br><br>
+        I don’t always say things perfectly but I hope you know how much
+        I appreciate you The way you exist  the way you care the way
+        you make things lighter just by being around the way you make
+	me smile and you dont know how happy i am to be in your company rn 
+	and want to be for the whole life my love my everything my world my 
+	wifeeeeeeeee you matter alot to me my love shakkuuuuuuuu hehe!!
+	
+      </div>
+    </div>
+
+    <button onclick="next()">Next →</button>
+  </div>
+</section>
+
+<!-- ENVELOPE 2 -->
+<section>
+  <div class="envelope-wrapper">
+    <h2>Another Note 💕</h2>
+
+    <div class="big-envelope" onclick="openEnvelope(this)">
+      <div class="big-letter">
+        Some days are loud, some are quiet   but knowing you’re there
+        brings a calm I can’t really explain You make ordinary moments
+        feel safe and meaningful before you i was literally wasting my life 
+	away like frfr drowning in bad habits like alcohol and ciggerates but 
+	having you in my life and given me a meaning to it and how much i 
+	want to change so we can be together forever... i love you soso much 
+	my little babyyyy hehe
+      </div>
+    </div>
+
+    <button onclick="next()">Next →</button>
+  </div>
+</section>
+
+<!-- ENVELOPE 3 -->
+<section>
+  <div class="envelope-wrapper">
+    <h2>One Last Letter 🌸</h2>
+
+    <div class="big-envelope" onclick="openEnvelope(this)">
+      <div class="big-letter">
+        This isn’t about being perfect or saying the right words
+        It’s just me being honest  I value you, I respect you
+        and I’m really glad you’re part of my life i have not 
+	asked for anyone better because for me you are perfect 
+	and will always be perfect in my eyes i promise to have you
+	in my life for the rest of the time i have left on this planet 
+	i cannot fatthom how i got you and literally i am not letting you 
+	anywhere just try running away ill catch you and just keep you 
+	at my house for the rest of my life :3
+      </div>
+    </div>
+
+    <button onclick="next()">Next →</button>
+  </div>
+</section>
+
+<!-- PHOTOS -->
+<section>
+  <div class="card">
+    <h2>Little Moments 📸</h2>
+
+    <div class="photos">
+      <div class="polaroid" style="--r:-4deg">
+        <img src="photo1.jpg">
+        <div class="caption">This moment 💗</div>
+      </div>
+      <div class="polaroid" style="--r:3deg">
+        <img src="photo2.jpg">
+        <div class="caption">Can’t forget this 🌸</div>
+      </div>
+      <div class="polaroid" style="--r:2deg">
+        <img src="photo3.jpg">
+        <div class="caption">Still smiling ✨</div>
+      </div>
+      <div class="polaroid" style="--r:-3deg">
+        <img src="photo4.jpg">
+        <div class="caption">Us 💕</div>
+      </div>
+    </div>
+
+    <button onclick="next()">Next →</button>
+  </div>
+</section>
+
+<!-- GAME -->
+<section>
+  <div class="card">
+    <h2>Memory Match 💕</h2>
+    <p id="moves">Moves: 0</p>
+    <div class="grid" id="game"></div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section>
+  <div class="card">
+    <h2>Final Love Letter 💌</h2>
+    <p>
+        Hey my little baby
+
+	I don’t think you realize how naturally you became such an important 	part of my life Somewhere between our conversations the laughs  the 	silences and the comfort you became home to me
+
+	Sakshi you have this way of making everything feel lighter When I talk 	to you when I’m around you things just feel… right You don’t try too 	hard you don’t pretend  you’re just you and that’s exactly why I 	adore 	youuuuuuuuuuuuuuuuuuuuu
+
+	My cutie my jaan my lovee  you mean more to me than words can 	properly explain I love the way you care the way you listen the way 	you exist so gently but leave such a strong impact on my heart You 	make ordinary moments feel special without even trying
+
+	This letter isn’t about promises or perfection It’s just honesty I choose 	you your smile your softness your strength and even the little 	things 	that make you you I’m grateful for every moment every 	conversation every feeling we share
+
+	I don’t know what the future holds but I do know this
+	having you in my life feels like something I never want to take for 	granted
+
+	Always yours
+	 your love ❤️
+    </p>
+  </div>
+</section>
+
+<script>
+let page = 0;
+const sections = document.querySelectorAll("section");
+function next() {
+  sections[page].classList.remove("active");
+  page++;
+  sections[page].classList.add("active");
+}
+
+function openEnvelope(el) {
+  el.classList.toggle("open");
+}
+
+/* Memory Game */
+const emojis = ["💖","🌸","💌","🐶","✨","🍫"];
+let cards = [...emojis, ...emojis].sort(() => Math.random() - 0.5);
+let first = null, lock = false, moves = 0, matched = 0;
+const game = document.getElementById("game");
+
+cards.forEach(e => {
+  const c = document.createElement("div");
+  c.className = "card-game";
+  c.innerText = "❓";
+  c.onclick = () => {
+    if (lock || c.innerText !== "❓") return;
+    c.innerText = e;
+    if (!first) {
+      first = c;
+    } else {
+      moves++;
+      document.getElementById("moves").innerText = "Moves: " + moves;
+      if (first.innerText === c.innerText) {
+        matched += 2;
+        first = null;
+        if (matched === cards.length) setTimeout(next, 900);
+      } else {
+        lock = true;
+        setTimeout(() => {
+          first.innerText = "❓";
+          c.innerText = "❓";
+          first = null;
+          lock = false;
+        }, 600);
+      }
+    }
+  };
+  game.appendChild(c);
+});
+
+/* Falling Hearts */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerText = ["💖","💕","💗","💘","❤️"][Math.floor(Math.random()*5)];
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+  heart.style.opacity = Math.random();
+  heart.style.fontSize = (14 + Math.random() * 22) + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 300);
+</script>
+
+</body>
+</html>
